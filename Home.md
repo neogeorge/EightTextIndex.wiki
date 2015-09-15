@@ -1,7 +1,7 @@
 @model FL.Class.EightTextClass
 
 @{
-    ViewBag.Title = "Index";
+    ViewBag.Title = "八字";
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
 <script type="text/javascript">
