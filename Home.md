@@ -6,6 +6,7 @@
 }
 <script type="text/javascript">
     $(function () {
+        //出生月下拉選單變更事件
         $('#ddlMonth').change(function () {
             $.ajax({
                 url: '@Url.Action("GetDayListItem")' + '?year=' + $('#ddlYear').val() + '&month=' + $(this).val(),
@@ -14,19 +15,19 @@
                 success: SetValue
             });
         });
-
+        //流年下拉選單變更事件
         $('#ddlFleeting').change(function () {
             showProgressBar();
             $('#mode').val('3');
             $('form#formPost').submit();
         });
-
+        //重新輸入資料按鈕事件
         $('#ResetBtn').click(function () {
             $('#divPanel1').show();
             $('#divPanel2').hide();
         });
     });
-
+    //出生月下拉選單變更連動出生日下拉選單值
     function SetValue(data) {
         $('#ddlDay').empty();
         for (var i = 0; i < data.length; i++) {
@@ -35,7 +36,7 @@
             );
         }
     }
-
+    //出生所在的24節氣區間標記(黃色背景)
     function Run24Color(str) {
         $('#tb24 td').css({ 'background-color': '' });
         var list = str.split(',');
@@ -44,13 +45,13 @@
             $('#tb24 td').eq(num).css({ 'background-color': 'yellow' });
         }
     }
-
+    //送出按鈕事件
     function RunClick() {
         $('#mode').val('1');
         $('#ddlFleeting').val('@DateTime.Now.Year');
         showProgressBar();
     }
-
+    //流年下拉選單變更後Keep流年月tab顯示
     function RunFleeting() {
         $('.nav-tabs li a').attr('aria-expanded', 'false');
         $('.nav-tabs li a').eq(2).attr('aria-expanded', 'true');
